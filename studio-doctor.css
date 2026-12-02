@@ -1,0 +1,51 @@
+/* Worldbuilding Doctor revision: retain the existing Studio visual language. */
+body { background: #0b0f14; }
+.studio-header { position: sticky; top: 0; background: #0b0f14; }
+.studio-header .nav { row-gap: 8px; }
+.studio-header nav { flex-wrap: wrap; gap: .35rem clamp(.65rem, 2vw, 1.5rem); }
+.studio-header nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.studio-main section[id] { scroll-margin-top: 8.5rem; }
+.studio-main .hero { min-height: 0; padding: clamp(3rem, 8vw, 6rem) 0 clamp(2.6rem, 6vw, 4.5rem); }
+.studio-main .hero-inner { display: block; }
+.studio-main .hero-copy { max-width: 56rem; }
+.studio-main .hero h1 { max-width: 23ch; font-size: clamp(2.15rem, 4.3vw, 4rem); line-height: 1.05; }
+.studio-main .hero .lead { max-width: 63ch; }
+.studio-main .hero .buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.studio-main .capability-line { overflow-wrap: anywhere; }
+.studio-main .studio-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; align-items: stretch; }
+.studio-main .studio-grid > .card { display: flex; min-width: 0; grid-column: auto; }
+.studio-main .studio-grid .card-body { display: flex; flex-direction: column; width: 100%; gap: .55rem; padding: clamp(1rem, 2vw, 1.65rem); }
+.studio-main .studio-grid h3 { margin: 0; text-transform: none; }
+.studio-main .studio-grid p { margin: 0 0 .4rem; }
+.studio-main .studio-grid .sample-link { align-self: flex-start; margin-top: auto; }
+.studio-main .studio-scope, .copy-status { margin: 1rem 0 0; color: var(--muted); }
+.studio-email { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.studio-email > a { color: var(--gold-strong); overflow-wrap: anywhere; text-underline-offset: .2em; }
+#copyEmail[hidden] { display: none; }
+.copy-status { min-height: 1.5rem; }
+.studio-main .contact-panel h3 { margin-top: 0; }
+.studio-main .contact-panel ul { margin-bottom: 0; padding-inline-start: 1.2rem; }
+.work-dialog {
+  width: min(59rem, calc(100% - 2rem)); height: min(48rem, calc(100dvh - 2rem));
+  max-width: none; max-height: none; padding: 0; margin: auto;
+  border: 1px solid #334752; border-radius: .55rem; background: #0d141c; color: var(--text);
+}
+.work-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.work-dialog::backdrop { background: rgba(4,8,12,.83); }
+.work-dialog iframe { display: block; width: 100%; height: 100%; border: 0; background: #17232d; }
+.work-dialog-head, .work-dialog-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: .9rem; padding: .55rem .9rem;
+}
+.work-dialog-head strong { min-width: 0; overflow-wrap: anywhere; }
+.work-dialog-head .button { flex-shrink: 0; }
+.work-dialog-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold-strong); text-underline-offset: .2em; }
+@media (max-width: 760px) {
+  .studio-main .studio-grid { grid-template-columns: 1fr; }
+  .studio-main .hero { padding-top: 2.3rem; }
+}
+@media (max-width: 480px) {
+  .studio-header nav { width: 100%; justify-content: space-between; }
+  .studio-header nav a { font-size: .75rem; letter-spacing: .02em; }
+  .work-dialog { width: calc(100% - .7rem); height: calc(100dvh - .7rem); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
