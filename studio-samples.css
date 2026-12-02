@@ -1,4 +1,4 @@
-:root { color-scheme: light; font-family: "Times New Roman", Times, serif; background: #ece9e3; color: #202329; }
+:root { color-scheme: light; font-family: Georgia, "Iowan Old Style", Cambria, serif; background: #ece9e3; color: #202329; }
 * { box-sizing: border-box; }
 body { margin: 0; }
 .document { max-width: 768px; margin: 1.5rem auto; padding: clamp(1.25rem, 5vw, 3.6rem); border: 1px solid #d7d0c6; background: #fdfbf7; overflow-wrap: anywhere; }
@@ -11,8 +11,11 @@ h2 { margin: 1.25rem 0 .45rem; font: 700 .9rem/1.25 system-ui, sans-serif; break
 p { font-size: 1.075rem; line-height: 1.51; margin: 0 0 .62rem; widows: 3; orphans: 3; }
 blockquote { margin: .55rem .7rem; }
 @media (max-width: 620px) { .document { margin: 0; border: 0; min-height: 100vh; } }
+.scene-heading { font: 600 .88em/1.4 ui-monospace, Consolas, monospace; }
+.scene-dialogue { display: block; padding-inline-start: 1em; margin-top: .32em; }
 @page { size: letter; margin: .65in .78in .58in; }
 @media print {
+  :root { font-family: "Times New Roman", Times, serif; }
   :root, .document { background: #fff; color: #16191c; }
   .document { border: 0; margin: 0; padding: 0; max-width: none; }
   header { margin-bottom: .76rem; padding-bottom: .57rem; }

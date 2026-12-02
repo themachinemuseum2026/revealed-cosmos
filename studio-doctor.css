@@ -14,6 +14,8 @@ body { background: #0b0f14; }
 .studio-main .capability-line { overflow-wrap: anywhere; }
 .studio-main .studio-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; align-items: stretch; }
 .studio-main .studio-grid > .card { display: flex; min-width: 0; grid-column: auto; }
+.studio-main .services-grid > .card:last-child:nth-child(odd),
+.studio-main .portfolio-grid > .card:last-child:nth-child(odd) { grid-column: auto; }
 .studio-main .studio-grid .card-body { display: flex; flex-direction: column; width: 100%; gap: .55rem; padding: clamp(1rem, 2vw, 1.65rem); }
 .studio-main .studio-grid h3 { margin: 0; text-transform: none; }
 .studio-main .studio-grid p { margin: 0 0 .4rem; }
@@ -36,16 +38,23 @@ body { background: #0b0f14; }
 .work-dialog-head, .work-dialog-foot {
   display: flex; align-items: center; justify-content: space-between; gap: .9rem; padding: .55rem .9rem;
 }
-.work-dialog-head strong { min-width: 0; overflow-wrap: anywhere; }
-.work-dialog-head .button { flex-shrink: 0; }
+.work-dialog-head strong { min-width: 0; overflow-wrap: break-word; }
+.work-dialog-head .button { width: auto; flex-shrink: 0; }
 .work-dialog-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold-strong); text-underline-offset: .2em; }
+@media (max-width: 768px) {
+  .studio-header nav { display: flex; flex-wrap: wrap; justify-content: space-between; }
+}
 @media (max-width: 760px) {
   .studio-main .studio-grid { grid-template-columns: 1fr; }
   .studio-main .hero { padding-top: 2.3rem; }
 }
 @media (max-width: 480px) {
-  .studio-header nav { width: 100%; justify-content: space-between; }
-  .studio-header nav a { font-size: .75rem; letter-spacing: .02em; }
+  .studio-header nav { width: 100%; gap: .35rem .5rem; }
+  .studio-header nav a { font-size: .75rem; letter-spacing: .02em; white-space: nowrap; }
   .work-dialog { width: calc(100% - .7rem); height: calc(100dvh - .7rem); }
+}
+@media (max-width: 359px) {
+  .studio-header nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .studio-main section[id] { scroll-margin-top: 11rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
