@@ -8,6 +8,7 @@ header { border-bottom: 1px solid #b3a997; padding-bottom: 1rem; margin-bottom: 
 h1 { margin: .4rem 0 .55rem; font-size: clamp(1.9rem, 5.5vw, 3rem); font-weight: 600; line-height: 1.05; }
 .subtitle { margin: 0 0 .4rem; color: #514b42; font-style: italic; }
 h2 { margin: 1.25rem 0 .45rem; font: 700 .9rem/1.25 system-ui, sans-serif; break-after: avoid; }
+.document h3 { margin: .8rem 0 .25rem; font: 600 .84rem/1.4 ui-monospace, Consolas, monospace; break-after: avoid; }
 p { font-size: 1.075rem; line-height: 1.51; margin: 0 0 .62rem; widows: 3; orphans: 3; }
 blockquote { margin: .55rem .7rem; }
 @media (max-width: 620px) { .document { margin: 0; border: 0; min-height: 100vh; } }
