@@ -1695,7 +1695,7 @@ nav .nav-cta{box-shadow:none;border-color:rgba(120,203,213,.35)}
 </style>
 <link rel="stylesheet" href="studio-refinement.css">
   <link rel="canonical" href="https://revealedcosmosstudio.com/">
-  <link rel="stylesheet" href="studio-doctor.css">
+  <link rel="stylesheet" href="studio-doctor.css?v=20261202-modal2">
 </head>
 <body>
   <header class="studio-header">
@@ -1827,20 +1827,22 @@ nav .nav-cta{box-shadow:none;border-color:rgba(120,203,213,.35)}
 
   <footer><div class="wrap">© 2026 The Revealed Cosmos Studio. All rights reserved.</div></footer>
 
-  <dialog id="sampleModal" class="work-dialog" aria-labelledby="sampleTitle">
+  <dialog id="sampleModal" class="work-dialog" data-loading="false" aria-labelledby="sampleTitle">
     <div class="work-dialog-head">
       <strong id="sampleTitle">Portfolio sample</strong>
       <button class="button secondary" id="closeSample" type="button">Close</button>
     </div>
     <div class="work-dialog-reader">
       <p id="sampleStatus" class="work-dialog-status" role="status" hidden></p>
-      <iframe id="sampleFrame" title="Portfolio sample" sandbox="allow-same-origin" hidden></iframe>
+      <div id="sampleReader" class="work-dialog-pane" aria-busy="false">
+        <iframe id="sampleFrame" title="Portfolio sample" sandbox="allow-same-origin" hidden></iframe>
+      </div>
     </div>
     <div class="work-dialog-foot">
       <a id="openSamplePage">Open full page</a>
       <a id="mobilePdfLink" target="_blank" rel="noopener">Open PDF</a>
     </div>
   </dialog>
-  <script src="studio-site.js" defer></script>
+  <script src="studio-site.js?v=20261202-modal2" defer></script>
 </body>
 </html>

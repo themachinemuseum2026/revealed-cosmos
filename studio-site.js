@@ -5,26 +5,32 @@ const fullPage = document.querySelector('#openSamplePage');
 const pdf = document.querySelector('#mobilePdfLink');
 const close = document.querySelector('#closeSample');
 const sampleStatus = document.querySelector('#sampleStatus');
+const sampleReader = document.querySelector('#sampleReader');
 let opener;
 let sampleRequest;
+
+function setSampleLoading(isLoading) {
+  dialog.dataset.loading = String(isLoading);
+  sampleReader.setAttribute('aria-busy', String(isLoading));
+}
 
 async function loadSample(url, request) {
   try {
     const response = await fetch(url, { mode: 'same-origin', signal: request.signal });
     if (!response.ok) throw new Error('Case unavailable');
-    const documentSource = document.createElement('template');
-    documentSource.innerHTML = await response.text();
+    const html = await response.text();
     if (request.signal.aborted) return;
-    const sample = documentSource.content.querySelector('main.document');
+    const documentSource = new DOMParser().parseFromString(html, 'text/html');
+    documentSource.querySelectorAll('script').forEach(script => script.remove());
+    const sample = documentSource.querySelector('main.document');
     if (!sample) throw new Error('Case text missing');
-
-    sample.querySelectorAll('script').forEach(script => script.remove());
     frame.srcdoc = '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
       '<meta name="viewport" content="width=device-width, initial-scale=1">' +
       '<link rel="stylesheet" href="studio-samples.css"></head><body>' +
       sample.outerHTML + '</body></html>';
   } catch {
     if (request.signal.aborted) return;
+    setSampleLoading(false);
     sampleStatus.textContent = 'Preview unavailable. Open the full page or PDF below.';
   }
 }
@@ -41,7 +47,8 @@ if (typeof dialog.showModal === 'function') {
       frame.title = name;
       fullPage.href = link.href;
       pdf.href = link.dataset.pdf;
-      sampleStatus.textContent = 'Loading sample…';
+      setSampleLoading(true);
+      sampleStatus.textContent = 'Loading sample...';
       sampleStatus.hidden = false;
       dialog.showModal();
       close.focus();
@@ -50,13 +57,16 @@ if (typeof dialog.showModal === 'function') {
     });
   }
   frame.addEventListener('load', () => {
-    if (!dialog.open || !frame.contentDocument?.querySelector('main.document')) return;
+    if (!dialog.open || dialog.dataset.loading !== 'true' ||
+        !frame.hasAttribute('srcdoc') || !frame.contentDocument?.querySelector('main.document')) return;
+    setSampleLoading(false);
     sampleStatus.hidden = true;
     frame.hidden = false;
   });
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
     sampleRequest?.abort();
+    setSampleLoading(false);
     frame.hidden = true;
     frame.removeAttribute('srcdoc');
     sampleStatus.hidden = true;
